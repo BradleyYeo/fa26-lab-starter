@@ -3,7 +3,7 @@
 
 #include "ex7_vector.h"
 
-int main(int argc, char **argv) {
+int main(void) {
     vector_t *v;
 
     printf("Calling vector_new()\n");
