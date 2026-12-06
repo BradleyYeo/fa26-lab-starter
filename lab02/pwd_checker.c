@@ -1,6 +1,6 @@
-#include <string.h>
 #include "pwd_checker.h"
-
+#include <stdio.h>
+#include <string.h>
 /*
 Password checker
 
@@ -10,7 +10,8 @@ Requirements:
     - 1 upper case letter
     - 1 lower case letter
     - 1 number
-- Password cannot contain the person's first name or last name (case sensitive)
+- Password cannot contain the person's first name or last name (case
+sensitive)
 
 For the simplicity of this exercise:
 - This is not the most efficient way to implement this program
@@ -20,9 +21,9 @@ For the simplicity of this exercise:
 
 /* Returns true if the length of PASSWORD is at least 10, false otherwise */
 bool check_length(const char *password) {
-    int length = strlen(password);
-    bool meets_len_req = (length >= 10);
-    return meets_len_req;
+  int length = strlen(password);
+  bool meets_len_req = (length >= 10);
+  return meets_len_req;
 }
 
 /* Returns true if LETTER is in the range [LOWER, UPPER], false otherwise */
@@ -57,10 +58,11 @@ bool check_lower(const char *password) {
 
 /* Returns true if PASSWORD contains at least one number, false otherwise */
 bool check_number(const char *password) {
-    while (*password != '\0') {
-        if (check_range((int)*password, 0, 9)) {
-            return true;
-        }
+  while (*password != '\0') {
+    // printf("char: '%c', int value: %d\n", *password, (int)*password);
+    if (check_range(*password, '0', '9')) {
+      return true;
+    }
         ++password;
     }
     return false;
